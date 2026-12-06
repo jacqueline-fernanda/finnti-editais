@@ -46,11 +46,17 @@ Arquivos importantes já no projeto:
 1. Acesse [vercel.com/new](https://vercel.com/new)
 2. **Import** o repositório do GitHub
 3. Configuração:
-   - Framework Preset: **Other**
+   - Framework Preset: **Other** (o `vercel.json` força `framework: null`)
    - Root Directory: **vazio** (raiz do repo)
-   - Build Command: deixar em branco
+   - Build Command: deixar em branco (override no `vercel.json`)
+   - Install Command: deixar em branco
    - Output Directory: deixar em branco
 4. Clique em **Deploy**
+
+> Se aparecer `PYTHON_ENTRYPOINT_NOT_FOUND`, a Vercel detectou o crawler Python.
+> Confirme Framework = **Other** e que o `vercel.json` tem `"framework": null` com
+> `"buildCommand": ""` e `"installCommand": ""`. O `.vercelignore` exclui `src/` e
+> `requirements.txt` do deploy.
 
 URL padrão: `https://seu-projeto.vercel.app`
 

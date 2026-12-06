@@ -1,0 +1,9 @@
+src/
+requirements.txt
+.github/
+logs/
+DEPLOY.md
+*.pyc
+__pycache__/
+.venv/
+venv/
