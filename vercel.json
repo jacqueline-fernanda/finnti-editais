@@ -3,24 +3,15 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
+  "outputDirectory": "portal",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/", "destination": "/portal/index.html" },
-    { "source": "/editais", "destination": "/portal/index.html" }
-  ],
   "headers": [
     {
       "source": "/data/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
-      ]
-    },
-    {
-      "source": "/portal/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=60, s-maxage=60, stale-while-revalidate=86400" }
       ]
     }
   ]

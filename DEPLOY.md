@@ -35,9 +35,10 @@ Arquivos importantes já no projeto:
 
 - `vercel.json` — rotas `/` e `/editais` → portal; `/data/editais.json` público
 - `.github/workflows/update-editais.yml` — crawler agendado
-- `portal/` — frontend
-- `data/` — JSON dos editais
-- `src/crawler.py` — coleta das fontes
+- `portal/` — frontend publicado na Vercel (`outputDirectory`)
+- `portal/data/` — JSON servido em produção
+- `data/` — cópia dos JSON (backup / Action)
+- `crawler/crawler.py` — coleta das fontes (não vai para a Vercel)
 
 ---
 
@@ -133,16 +134,16 @@ Também pode ser disparado a qualquer momento com **Run workflow**.
 
 ```bash
 # Dependências do crawler
-pip install -r requirements.txt
+pip install -r crawler/requirements.txt
 
-# Atualizar dados
-python src/crawler.py --force
+# Atualizar dados (grava em data/ e portal/data/)
+python crawler/crawler.py --force
 
-# Servir portal (na raiz do projeto)
-python -m http.server 8080
+# Servir o que a Vercel publica (pasta portal/)
+python -m http.server 8080 --directory portal
 ```
 
-Abrir: [http://localhost:8080/](http://localhost:8080/) ou [http://localhost:8080/portal/](http://localhost:8080/portal/)
+Abrir: [http://localhost:8080/](http://localhost:8080/)
 
 ---
 

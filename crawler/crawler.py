@@ -23,8 +23,10 @@ from urllib.parse import urljoin, quote, unquote
 from urllib3.exceptions import InsecureRequestWarning
 
 BASE_DIR   = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "data"))
-LOG_FILE   = os.path.normpath(os.path.join(BASE_DIR, "..", "logs", "crawler_finti.log"))
+ROOT_DIR   = os.path.normpath(os.path.join(BASE_DIR, ".."))
+OUTPUT_DIR = os.path.join(ROOT_DIR, "data")
+PORTAL_DATA_DIR = os.path.join(ROOT_DIR, "portal", "data")
+LOG_FILE   = os.path.join(ROOT_DIR, "logs", "crawler_finnti.log")
 DATA_FILE  = os.path.join(OUTPUT_DIR, "editais.json")
 META_FILE  = os.path.join(OUTPUT_DIR, "meta.json")
 
@@ -762,9 +764,7 @@ def executar_crawler():
 
 
 def salvar(editais):
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump([asdict(e) for e in editais], f, ensure_ascii=False, indent=2)
+    payload = [asdict(e) for e in editais]
     meta = {
         "versao": "4.0.0-ict-finnti",
         "instituicao": "ICT FINNTI",
@@ -776,9 +776,15 @@ def salvar(editais):
         "encerrados": sum(1 for e in editais if e.status == "encerrado"),
         "fontes": sorted({e.fonte for e in editais}),
     }
-    with open(META_FILE, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-    log.info(f"Salvo: {DATA_FILE} | {META_FILE}")
+
+    for directory in (OUTPUT_DIR, PORTAL_DATA_DIR):
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "editais.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        with open(os.path.join(directory, "meta.json"), "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+
+    log.info(f"Salvo: {DATA_FILE} | {META_FILE} | {PORTAL_DATA_DIR}")
 
 
 def precisa_atualizar():

@@ -1,0 +1,18 @@
+{
+  "versao": "4.0.0-ict-finti",
+  "instituicao": "ICT FINTI",
+  "ultima_atualizacao": "2026-12-06T14:00:36.938482",
+  "proxima_atualizacao": "2026-12-21T14:00:36.938482",
+  "total_editais": 569,
+  "abertos": 106,
+  "encerrando": 2,
+  "encerrados": 461,
+  "fontes": [
+    "CAPES",
+    "CNPq",
+    "Capta",
+    "FAPEMAT",
+    "FINEP",
+    "Obs. Sebrae"
+  ]
+}
