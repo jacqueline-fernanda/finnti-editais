@@ -1,0 +1,60 @@
+name: Atualizar editais
+
+on:
+  schedule:
+    # 1º e 16º dia do mês às 12:00 UTC (~ a cada 15 dias)
+    - cron: "0 12 1,16 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-editais
+  cancel-in-progress: true
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Executar crawler
+        run: python src/crawler.py --force
+
+      - name: Verificar saída
+        run: |
+          test -f data/editais.json
+          test -f data/meta.json
+          python - <<'PY'
+          import json
+          with open("data/meta.json", encoding="utf-8") as f:
+              meta = json.load(f)
+          print(f"total={meta.get('total_editais')} abertos={meta.get('abertos')} fontes={meta.get('fontes')}")
+          if not meta.get("total_editais"):
+              raise SystemExit("Nenhum edital coletado — abortando commit.")
+          PY
+
+      - name: Commit e push dos dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/editais.json data/meta.json
+          if git diff --staged --quiet; then
+            echo "Sem alterações nos dados."
+            exit 0
+          fi
+          git commit -m "chore: atualiza editais coletados automaticamente"
+          git push

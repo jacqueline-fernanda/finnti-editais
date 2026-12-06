@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Editais — FINNTI</title>
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#040814;
+  --navy-900:#07111f;
+  --navy-800:#0c1a30;
+  --navy-700:#12243f;
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --teal:#2dd4bf;
+  --violet:#8b5cf6;
+  --white:#ffffff;
+  --text:#e8eef7;
+  --muted:#9aa8bc;
+  --ink-soft:#334155;
+  --line:rgba(232,238,247,.10);
+  --line-strong:rgba(232,238,247,.18);
+  --radius:16px;
+  --radius-sm:10px;
+  --header-h:76px;
+  --max:1160px;
+  --grad:linear-gradient(135deg,#2dd4bf 0%,#3b82f6 50%,#8b5cf6 100%);
+  --grad-soft:linear-gradient(135deg,rgba(45,212,191,.16),rgba(59,130,246,.12),rgba(139,92,246,.16));
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-title:"Manrope","Inter",system-ui,sans-serif;
+  --g:#34d399;--g-bg:rgba(52,211,153,.12);--g-tx:#6ee7b7;
+  --a:#fbbf24;--a-bg:rgba(251,191,36,.12);--a-tx:#fcd34d;
+  --gray-bg:rgba(148,163,184,.12);--gray-tx:#94a3b8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);font-size:16px;line-height:1.65;
+  color:var(--text);background:var(--navy-950);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+h1,h2,h3{font-family:var(--font-title);line-height:1.15;letter-spacing:-.02em;color:var(--white)}
+
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;height:var(--header-h);
+  display:flex;align-items:center;
+  background:rgba(7,17,31,.88);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px)
+}
+.site-header__inner{
+  width:min(1240px,calc(100% - 32px));margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{display:flex;align-items:center;flex-shrink:0}
+.logo img{height:52px;width:auto;max-width:min(200px,42vw);object-fit:contain}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{
+  font-size:.86rem;font-weight:500;color:var(--muted);
+  padding:8px 12px;border-radius:8px;white-space:nowrap
+}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--white)}
+.tchip{
+  font-size:.82rem;font-weight:600;color:var(--text);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line-strong);
+  border-radius:999px;padding:8px 14px;letter-spacing:.02em
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:56px 0 48px;
+  background:
+    radial-gradient(900px 420px at 85% 0%,rgba(59,130,246,.16),transparent 55%),
+    radial-gradient(700px 380px at 10% 100%,rgba(139,92,246,.12),transparent 50%),
+    var(--navy-950)
+}
+.hero__grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(232,238,247,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(232,238,247,.035) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(180deg,#000 30%,transparent)
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.75rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:14px
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--grad)}
+.hero h1{
+  font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;
+  margin-bottom:14px;max-width:18ch
+}
+.hero .lead{color:var(--muted);font-size:1.05rem;max-width:62ch}
+.hmeta{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hmeta span{font-size:.9rem;color:var(--muted)}
+.hdot{width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.rbtn{
+  font-size:.85rem;font-weight:600;color:var(--white);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line-strong);
+  border-radius:999px;padding:7px 14px;cursor:pointer;
+  transition:border-color .15s,background .15s
+}
+.rbtn:hover{border-color:var(--cyan);background:rgba(34,211,238,.08)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 8px}
+.sc{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 18px;
+  position:relative;overflow:hidden
+}
+.sc::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--line)
+}
+.sc:nth-child(1)::before{background:var(--grad)}
+.sc:nth-child(2)::before{background:var(--teal)}
+.sc:nth-child(3)::before{background:var(--a)}
+.sc:nth-child(4)::before{background:var(--muted)}
+.sc-lbl{
+  font-size:.72rem;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px
+}
+.sc-num{font-family:var(--font-title);font-size:2rem;font-weight:800;color:var(--white);line-height:1}
+.sc-num.ca{color:var(--g)}
+.sc-num.ce{color:var(--a)}
+.sc-num.cc{color:var(--muted)}
+.sc-sub{font-size:.78rem;color:var(--muted);margin-top:8px}
+
+/* Filters */
+.page{padding:8px 0 72px}
+.fp{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.25rem 1.4rem;
+  margin:24px 0 18px
+}
+.ft{
+  font-size:.72rem;font-weight:700;color:var(--teal);
+  text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px
+}
+.ft::before{content:"";width:18px;height:1px;background:var(--grad)}
+.fr{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.fg input,.fg select{
+  height:42px;border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm);
+  background:var(--navy-800);color:var(--text);
+  padding:0 12px;outline:none;
+  transition:border-color .15s,box-shadow .15s
+}
+.fg input{min-width:240px}
+.fg select{min-width:160px;cursor:pointer}
+.fg input:focus,.fg select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(34,211,238,.15)
+}
+.cbtn{
+  height:42px;padding:0 16px;
+  border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:border-color .15s,color .15s
+}
+.cbtn:hover{border-color:var(--cyan);color:var(--white)}
+
+/* Result bar */
+.rb{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.rc{font-size:.95rem;color:var(--muted)}
+.rc strong{color:var(--white);font-weight:700}
+.sg{display:flex;align-items:center;gap:8px}
+.sg label{font-size:.85rem;color:var(--muted)}
+.sg select{
+  height:36px;border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm);background:var(--navy-800);
+  color:var(--text);padding:0 10px;cursor:pointer;outline:none
+}
+
+/* Cards */
+.cl{display:flex;flex-direction:column;gap:14px}
+.ec{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.35rem 1.5rem;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease
+}
+.ec:hover{
+  transform:translateY(-3px);
+  border-color:rgba(45,212,191,.4);
+  background:rgba(255,255,255,.05)
+}
+.ec.encerrado{opacity:.55}
+.ec.encerrando{border-left:3px solid var(--a)}
+
+.cr1{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.ct{
+  font-family:var(--font-title);font-size:1.15rem;font-weight:700;
+  color:var(--white);line-height:1.35;flex:1
+}
+.uch{
+  flex-shrink:0;font-size:.7rem;font-weight:700;
+  padding:6px 12px;border-radius:999px;white-space:nowrap;
+  letter-spacing:.04em;text-transform:uppercase
+}
+.uch.aberto{background:var(--g-bg);color:var(--g-tx)}
+.uch.encerrando{background:var(--a-bg);color:var(--a-tx)}
+.uch.encerrado{background:var(--gray-bg);color:var(--gray-tx)}
+
+.cresumo{font-size:.95rem;color:var(--muted);line-height:1.65;margin-bottom:14px}
+
+.cbdg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bdg{
+  font-size:.72rem;font-weight:600;padding:5px 10px;
+  border-radius:999px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.03);color:var(--text);white-space:nowrap
+}
+.b-area{border-color:rgba(45,212,191,.35);color:var(--teal)}
+.b-pub{border-color:rgba(139,92,246,.4);color:#c4b5fd}
+.b-fed{border-color:rgba(59,130,246,.4);color:#93c5fd}
+.b-est{border-color:rgba(45,212,191,.35);color:var(--teal)}
+.b-mun{border-color:rgba(244,114,182,.35);color:#f9a8d4}
+.b-int{border-color:rgba(251,191,36,.35);color:var(--a-tx)}
+
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.tag{
+  font-size:.72rem;color:var(--muted);
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px
+}
+
+.cfoot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:14px;border-top:1px solid var(--line);
+  gap:12px;flex-wrap:wrap
+}
+.fl{display:flex;flex-direction:column;gap:4px}
+.orgao{font-size:.9rem;color:var(--text);font-weight:500}
+.valor{font-size:.9rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fonte-chip{
+  font-size:.72rem;color:var(--muted);
+  background:rgba(255,255,255,.04);
+  border-radius:6px;padding:2px 8px;width:fit-content
+}
+.fr2{display:flex;align-items:center;gap:14px}
+.pb{text-align:right}
+.pl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.pv{font-size:1rem;font-weight:700;color:var(--white)}
+.vbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;color:var(--white);
+  background:var(--grad);border:none;border-radius:999px;
+  padding:10px 20px;white-space:nowrap;
+  box-shadow:0 10px 28px rgba(59,130,246,.28);
+  transition:transform .15s,box-shadow .15s
+}
+.vbtn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(59,130,246,.35)}
+
+/* Pagination */
+.pag{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.pg{
+  min-width:38px;padding:8px 12px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.03);color:var(--muted);
+  cursor:pointer;transition:border-color .12s,color .12s,background .12s
+}
+.pg:hover:not(:disabled){border-color:var(--cyan);color:var(--white)}
+.pg.on{background:var(--grad);color:#fff;border-color:transparent;font-weight:700}
+.pg:disabled{opacity:.3;cursor:default}
+
+.empty{text-align:center;padding:4rem 1rem;color:var(--muted)}
+.empty strong{display:block;font-family:var(--font-title);font-size:1.25rem;color:var(--white);margin-bottom:8px}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid var(--line);
+  background:var(--navy-900);
+  padding:40px 0 28px
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px
+}
+.logo--footer img{height:64px;max-width:240px}
+.site-footer p{color:var(--muted);font-size:.9rem;margin-top:8px}
+.site-footer a:hover{color:var(--cyan)}
+.footer-links{display:grid;gap:8px}
+.footer-links a{color:var(--muted);font-size:.9rem}
+.footer-links a:hover{color:var(--white)}
+.legal{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:20px;border-top:1px solid var(--line)
+}
+.legal p{font-size:.8rem;color:var(--muted);margin:0}
+.site-footer h3{font-size:.95rem;margin-bottom:12px}
+
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav{display:none}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .fg input,.fg select{min-width:100%;width:100%}
+  .fr{flex-direction:column}
+  .cr1{flex-direction:column;gap:8px}
+  .ct{font-size:1.05rem}
+  .hero{padding:36px 0 28px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="https://www.finnti.com.br/" aria-label="FINNTI — página inicial" target="_blank" rel="noopener">
+      <img src="assets/images/logo-finnti.png" alt="FINNTI — Núcleo de Futuros, Inteligência e Inovação Tecnológica" width="200" height="110" decoding="async">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="https://www.finnti.com.br/" target="_blank" rel="noopener">Início</a>
+      <a href="https://www.finnti.com.br/#a-finnti" target="_blank" rel="noopener">A FINNTI</a>
+      <a href="https://www.finnti.com.br/#pesquisa" target="_blank" rel="noopener">Pesquisa</a>
+      <a href="#" aria-current="page">Editais</a>
+      <a href="https://www.finnti.com.br/#contato" target="_blank" rel="noopener">Contato</a>
+    </nav>
+    <span class="tchip" id="tdate"></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">ICT · Pesquisa e Inovação</p>
+    <h1>Portal de Editais</h1>
+    <p class="lead">Oportunidades de fomento, pesquisa, inovação e financiamento para a FINNTI — coletadas de fontes oficiais e atualizadas a cada 15 dias.</p>
+    <div class="hmeta">
+      <span id="hdate"></span>
+      <span class="hdot"></span>
+      <span>Próxima atualização em 15 dias</span>
+      <button class="rbtn" type="button" onclick="location.reload()">↻ Atualizar</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+    <div class="fp">
+      <p class="ft">Filtros</p>
+      <div class="fr">
+        <div class="fg"><label for="busca">Buscar</label>
+          <input type="text" id="busca" placeholder="Título, órgão, palavra-chave..." oninput="ap()"></div>
+        <div class="fg"><label for="fs">Status</label>
+          <select id="fs" onchange="ap()">
+            <option value="">Todos</option>
+            <option value="aberto">Aberto</option>
+            <option value="encerrando">Encerrando em breve</option>
+            <option value="encerrado">Encerrado</option>
+          </select></div>
+        <div class="fg"><label for="fa">Área temática</label>
+          <select id="fa" onchange="ap()"><option value="">Todas as áreas</option></select></div>
+        <div class="fg"><label for="fp2">Público-alvo</label>
+          <select id="fp2" onchange="ap()"><option value="">Todos</option></select></div>
+        <div class="fg"><label for="fn">Abrangência</label>
+          <select id="fn" onchange="ap()">
+            <option value="">Qualquer</option>
+            <option value="municipal">Municipal</option>
+            <option value="estadual">Estadual</option>
+            <option value="federal">Federal</option>
+            <option value="internacional">Internacional</option>
+          </select></div>
+        <button class="cbtn" type="button" onclick="lp()">Limpar filtros</button>
+      </div>
+    </div>
+
+    <div class="rb">
+      <p class="rc" id="rc"></p>
+      <div class="sg">
+        <label for="sort">Ordenar por</label>
+        <select id="sort" onchange="ap()">
+          <option value="urgencia">Urgência (prazo)</option>
+          <option value="titulo">Título A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cl" id="cl"></div>
+    <div class="pag" id="pag"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo logo--footer" href="https://www.finnti.com.br/" target="_blank" rel="noopener">
+          <img src="assets/images/logo-finnti.png" alt="FINNTI" width="240" height="130" loading="lazy" decoding="async">
+        </a>
+        <p>ICT privada, sem fins lucrativos. Cuiabá, Mato Grosso.</p>
+        <p><a href="mailto:ict@finnti.com.br">ict@finnti.com.br</a></p>
+        <p><a href="https://www.finnti.com.br" target="_blank" rel="noopener">www.finnti.com.br</a></p>
+      </div>
+      <div>
+        <h3>Institucional</h3>
+        <nav class="footer-links" aria-label="Rodapé institucional">
+          <a href="https://www.finnti.com.br/#a-finnti" target="_blank" rel="noopener">A FINNTI</a>
+          <a href="https://www.finnti.com.br/#pesquisa" target="_blank" rel="noopener">Pesquisa</a>
+          <a href="https://www.finnti.com.br/#ecossistema" target="_blank" rel="noopener">Inovação</a>
+          <a href="#">Portal de Editais</a>
+        </nav>
+      </div>
+      <div>
+        <h3>Dados</h3>
+        <p>Coletados de fontes públicas oficiais. Confira sempre as informações no site do edital antes de se inscrever.</p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© <span id="year">2026</span> FINNTI. Todos os direitos reservados.</p>
+      <p>Pesquisa. Inteligência. Tecnologia. Inovação. · Portal de Editais v4.0</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const hoje=new Date();hoje.setHours(0,0,0,0);
+function st(p){const d=Math.round((new Date(p)-hoje)/86400000);if(d<0)return'encerrado';if(d<=10)return'encerrando';return'aberto'}
+function dr(p){return Math.round((new Date(p)-hoje)/86400000)}
+function fd(s){const[y,m,d]=s.split('-');return d+'/'+m+'/'+y}
+
+let RAW=[];
+const PER=8;let pg=1,lista=[];
+
+function rStats(){
+  const tot=RAW.length,ab=RAW.filter(e=>e.status==='aberto').length,
+        en=RAW.filter(e=>e.status==='encerrando').length,ec=RAW.filter(e=>e.status==='encerrado').length;
+  document.getElementById('stats').innerHTML=[
+    {l:'Total de editais',v:tot,c:'',s:'coletados automaticamente'},
+    {l:'Abertos',v:ab,c:'ca',s:'com inscrições abertas'},
+    {l:'Encerrando em breve',v:en,c:'ce',s:'encerram em até 10 dias'},
+    {l:'Encerrados',v:ec,c:'cc',s:'prazo expirado'},
+  ].map(s=>`<div class="sc"><div class="sc-lbl">${s.l}</div><div class="sc-num ${s.c}">${s.v}</div><div class="sc-sub">${s.s}</div></div>`).join('');
+}
+
+function pSel(){
+  const areas=[...new Set(RAW.map(e=>e.area))].sort();
+  const pubs=[...new Set(RAW.map(e=>e.publico))].sort();
+  const sa=document.getElementById('fa');
+  areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sa.appendChild(o)});
+  const sp=document.getElementById('fp2');
+  pubs.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;sp.appendChild(o)});
+}
+
+function ord(arr,t){
+  const o={aberto:0,encerrando:1,encerrado:3};
+  if(t==='urgencia')return[...arr].sort((a,b)=>(o[a.status]||2)-(o[b.status]||2)||a.prazo.localeCompare(b.prazo));
+  if(t==='titulo')return[...arr].sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
+  return[...arr];
+}
+
+function card(e){
+  const d=dr(e.prazo);
+  let ch=e.status==='aberto'?d+' dias restantes':e.status==='encerrando'?(d<=0?'Hoje!':(d+(d===1?' dia restante':' dias restantes'))):'Encerrado';
+  const nc={federal:'b-fed',estadual:'b-est',municipal:'b-mun',internacional:'b-int'};
+  const nl={federal:'Federal',estadual:'Estadual',municipal:'Municipal',internacional:'Internacional'};
+  return`<div class="ec ${e.status}">
+  <div class="cr1"><div class="ct">${e.titulo}</div><span class="uch ${e.status}">${ch}</span></div>
+  <p class="cresumo">${e.resumo}</p>
+  <div class="cbdg">
+    <span class="bdg b-area">${e.area}</span>
+    <span class="bdg b-pub">${e.publico}</span>
+    <span class="bdg ${nc[e.nivel]||'b-fed'}">${nl[e.nivel]||e.nivel}</span>
+  </div>
+  <div class="ctags">${e.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')}</div>
+  <div class="cfoot">
+    <div class="fl">
+      <span class="orgao">${e.orgao}</span>
+      <span class="valor">${e.valor}</span>
+      <span class="fonte-chip">Fonte: ${e.fonte}</span>
+    </div>
+    <div class="fr2">
+      <div class="pb"><div class="pl">Prazo</div><div class="pv">${fd(e.prazo)}</div></div>
+      <a href="${e.link}" target="_blank" rel="noopener" class="vbtn">Ver edital →</a>
+    </div>
+  </div>
+</div>`;
+}
+
+function pageWindow(tot,current){
+  if(tot<=9)return Array.from({length:tot},(_,i)=>i+1);
+  const pages=new Set([1,2,tot-1,tot,current-1,current,current+1]);
+  const sorted=[...pages].filter(n=>n>=1&&n<=tot).sort((a,b)=>a-b);
+  const out=[];
+  for(let i=0;i<sorted.length;i++){
+    if(i>0&&sorted[i]-sorted[i-1]>1)out.push('…');
+    out.push(sorted[i]);
+  }
+  return out;
+}
+
+function render(){
+  const c=document.getElementById('cl');
+  const sl=lista.slice((pg-1)*PER,pg*PER);
+  c.innerHTML=sl.length?sl.map(card).join(''):'<div class="empty"><strong>Nenhum edital encontrado</strong>Tente ajustar os filtros ou limpe a busca.</div>';
+  const tot=Math.ceil(lista.length/PER);
+  const pge=document.getElementById('pag');
+  if(tot<=1){pge.innerHTML='';return}
+  let h=`<button class="pg" onclick="gp(${pg-1})" ${pg===1?'disabled':''}>←</button>`;
+  pageWindow(tot,pg).forEach(i=>{
+    if(i==='…'){h+=`<span class="pg" style="cursor:default;border:none;background:transparent">…</span>`;return}
+    h+=`<button class="pg ${i===pg?'on':''}" onclick="gp(${i})">${i}</button>`;
+  });
+  h+=`<button class="pg" onclick="gp(${pg+1})" ${pg===tot?'disabled':''}>→</button>`;
+  pge.innerHTML=h;
+}
+
+window.gp=function(n){pg=n;render();document.querySelector('.fp').scrollIntoView({behavior:'smooth',block:'start'})};
+
+window.ap=function(){
+  const b=document.getElementById('busca').value.toLowerCase();
+  const s=document.getElementById('fs').value;
+  const a=document.getElementById('fa').value;
+  const p=document.getElementById('fp2').value;
+  const n=document.getElementById('fn').value;
+  const so=document.getElementById('sort').value;
+  let r=RAW.filter(e=>{
+    const txt=(e.titulo+' '+e.resumo+' '+e.orgao+' '+e.tags.join(' ')).toLowerCase();
+    return(!b||txt.includes(b))&&(!s||e.status===s)&&(!a||e.area===a)&&(!p||e.publico===p)&&(!n||e.nivel===n);
+  });
+  lista=ord(r,so);pg=1;
+  document.getElementById('rc').innerHTML=lista.length===RAW.length
+    ?`<strong>${RAW.length}</strong> editais coletados automaticamente`
+    :`<strong>${lista.length}</strong> de ${RAW.length} editais encontrados`;
+  render();
+};
+
+window.lp=function(){
+  ['busca','fs','fa','fp2','fn'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sort').value='urgencia';ap();
+};
+
+const now=new Date();
+const ld=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('hdate').textContent='Atualizado em '+ld;
+document.getElementById('tdate').textContent=ld;
+document.getElementById('year').textContent=String(now.getFullYear());
+
+fetch('/data/editais.json')
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(data=>{
+    RAW=data.map(e=>({
+      id:e.id,
+      titulo:e.titulo,
+      resumo:e.resumo,
+      orgao:e.orgao_financiador,
+      area:e.area,
+      publico:e.publico_alvo,
+      prazo:e.prazo_inscricao,
+      status:st(e.prazo_inscricao),
+      valor:e.valor,
+      nivel:e.nivel,
+      link:e.link,
+      fonte:e.fonte,
+      tags:e.tags||[]
+    }));
+    rStats();pSel();ap();
+  })
+  .catch(()=>{
+    document.getElementById('cl').innerHTML='<div class="empty"><strong>Erro ao carregar dados</strong>Confira se <code>/data/editais.json</code> está publicado junto com o portal.</div>';
+  });
+})();
+</script>
+</body>
+</html>

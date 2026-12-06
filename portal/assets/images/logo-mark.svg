@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="finntiMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#finntiMark)" d="M14 13a4 4 0 0 1 4-4h32a4 4 0 0 1 0 8H22v10h18a4 4 0 0 1 0 8H22v21a4 4 0 0 1-8 0V13z"/>
+  <circle cx="50" cy="13" r="3" fill="#2DD4BF"/>
+  <circle cx="40" cy="31" r="3" fill="#8B5CF6"/>
+  <circle cx="18" cy="52" r="3" fill="#3B82F6"/>
+</svg>
