@@ -1,8 +1,8 @@
-crawler/
-data/
-.github/
-logs/
-DEPLOY.md
+/crawler/
+/data/
+/.github/
+/logs/
+/DEPLOY.md
 *.pyc
 __pycache__/
 .venv/
